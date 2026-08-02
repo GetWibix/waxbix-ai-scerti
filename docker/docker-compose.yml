@@ -1,0 +1,75 @@
+version: "3.8"
+
+services:
+  waxbix-ai-scerti:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: waxbix-ai-scerti
+    restart: unless-stopped
+
+    environment:
+      # AI Providers (names must match agent/config.ts prefixes)
+      # Primary
+      - AI_PROVIDER=${AI_PROVIDER:-groq}
+      - AI_ENDPOINT=${AI_ENDPOINT:-https://api.groq.com/openai/v1}
+      - AI_MODEL=${AI_MODEL:-llama-3.3-70b-versatile}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - ZAI_API_KEY=${ZAI_API_KEY}
+      # Deep analysis
+      - DEEP_ANALYSIS_PROVIDER=${DEEP_ANALYSIS_PROVIDER:-groq}
+      - DEEP_ANALYSIS_ENDPOINT=${DEEP_ANALYSIS_ENDPOINT:-https://api.groq.com/openai/v1}
+      - DEEP_ANALYSIS_MODEL=${DEEP_ANALYSIS_MODEL:-llama-3.3-70b-versatile}
+      # Fallback
+      - FALLBACK_PROVIDER=${FALLBACK_PROVIDER:-glm}
+      - FALLBACK_ENDPOINT=${FALLBACK_ENDPOINT:-https://api.z.ai/api/paas/v4}
+      - FALLBACK_MODEL=${FALLBACK_MODEL:-glm-4.7-flash}
+
+      # Telegram
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+
+      # Search
+      - SEARCH_PROVIDER=${SEARCH_PROVIDER:-brave}
+      - BRAVE_API_KEY=${BRAVE_API_KEY}
+
+      # Scheduling
+      - QUICK_CHECK_CRON=${QUICK_CHECK_CRON:-*/5 * * * *}
+      - FULL_CHECK_CRON=${FULL_CHECK_CRON:-0 */6 * * *}
+      - DAILY_REPORT_CRON=${DAILY_REPORT_CRON:-0 8 * * *}
+
+      # Thresholds
+      - CPU_WARN=${CPU_WARN:-70}
+      - CPU_CRIT=${CPU_CRIT:-90}
+      - RAM_WARN=${RAM_WARN:-80}
+      - RAM_CRIT=${RAM_CRIT:-93}
+      - DISK_WARN=${DISK_WARN:-80}
+      - DISK_CRIT=${DISK_CRIT:-95}
+
+      # Projects
+      - PROJECTS=${PROJECTS}
+
+    volumes:
+      - /var/log:/var/log:ro
+      - /var/log/journal:/var/log/journal:ro
+      - /root/.pm2/logs:/pm2-logs:ro
+      - /etc/ssl:/etc/ssl:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www:/var/www:ro
+      - /etc/fail2ban:/etc/fail2ban:ro
+
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - guardian-net
+
+# NOTE: this must NOT be `internal: true` — the agent needs outbound access to
+# reach the LLM API, Telegram, and web search.
+networks:
+  guardian-net:
+    driver: bridge

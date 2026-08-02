@@ -1,0 +1,20 @@
+# Secrets — never commit real credentials
+.env
+.env.*
+!.env.example
+
+# Dependencies & build output
+node_modules/
+dist/
+.turbo/
+
+# Runtime artifacts & logs
+*.log
+npm-debug.log*
+
+# Internal design docs (not for public consumers)
+PLAN.md
+
+# OS / editor
+.DS_Store
+.editorconfig
