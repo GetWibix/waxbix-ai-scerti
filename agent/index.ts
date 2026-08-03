@@ -1,10 +1,11 @@
+#!/usr/bin/env node
 import cron from "node-cron";
 import { config, isConfigured } from "./config.js";
 import { Orchestrator } from "./orchestrator.js";
 import { SkillLoader } from "./skills/loader.js";
 import { pushCheck } from "./memory/store.js";
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 
 async function runFullCheck(orchestrator: Orchestrator): Promise<void> {
   console.log(`[guardian] Full check started at ${new Date().toISOString()}`);

@@ -1,6 +1,6 @@
 {
   "name": "waxbix-ai-scerti",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Read-only VPS server guardian agent: auto-discovers projects, checks health, audits security, monitors SSL, analyzes logs, and sends Arabic Telegram reports via an LLM-driven tool loop.",
   "license": "MIT",
   "repository": {
@@ -22,10 +22,24 @@
     "node": ">=20"
   },
   "type": "module",
+  "main": "dist/agent/index.js",
+  "bin": {
+    "waxbix-ai-scerti": "dist/agent/index.js",
+    "waxbix-scerti": "dist/agent/index.js"
+  },
+  "files": [
+    "dist",
+    "agent/skills",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    ".env.example"
+  ],
   "scripts": {
     "dev": "tsx watch agent/index.ts",
     "test": "tsx agent/index.ts --dry-run",
-    "build": "tsc",
+    "build": "tsc && node scripts/copy-skills.mjs",
+    "prepublishOnly": "npm run build",
     "start": "node dist/agent/index.js",
     "docker:build": "docker compose -f docker/docker-compose.yml build",
     "docker:up": "docker compose -f docker/docker-compose.yml up -d",

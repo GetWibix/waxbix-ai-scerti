@@ -64,6 +64,40 @@ provider's `retry-after` header, capped to avoid endless loops.
 
 ## Quick Start
 
+Available on **npm**: [`waxbix-ai-scerti`](https://www.npmjs.com/package/waxbix-ai-scerti)
+
+### Install & run (recommended)
+
+```bash
+# Install globally (or use npx directly without installing)
+npm i -g waxbix-ai-scerti
+
+# Configure
+cp "$(npm root -g)/waxbix-ai-scerti/.env.example" .env
+# OR copy the bundled example to your working directory
+npx waxbix-ai-scerti --help   # print available options
+
+# Run once (dry-run)
+waxbix-ai-scerti --dry-run
+# or without installing
+npx waxbix-ai-scerti --dry-run
+```
+
+> Keep `.env` in the folder you run the agent from, or set the variables in the
+> environment / `GUARDIAN_ENV_FILE` path (see `.env.example`).
+
+### Download the direct tarball
+
+```bash
+wget https://registry.npmjs.org/waxbix-ai-scerti/-/waxbix-ai-scerti-1.0.1.tgz
+tar -xzf waxbix-ai-scerti-1.0.0.tgz
+cd package
+npm install
+npm run build
+```
+
+### Run from source
+
 ```bash
 # 1. Clone & install
 git clone https://github.com/your-username/waxbix-ai-scerti.git
